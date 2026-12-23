@@ -17,6 +17,7 @@ const PRODUCTIONS = [
     date: "09 JUL 2025",
     role: "PRODUCER",
     streaming: "https://open.spotify.com/album/2K0pWRQ0ijbssyh0375FG3",
+    spotifyEmbed: "https://open.spotify.com/embed/album/2K0pWRQ0ijbssyh0375FG3",
     genius: "https://genius.com/Ferroypv-track-lyrics"
   },
   {
@@ -26,6 +27,7 @@ const PRODUCTIONS = [
     date: "16 MAY 2025",
     role: "PRODUCER",
     streaming: "https://open.spotify.com/track/5NKIPa895NFo7ZkMil78sW",
+    spotifyEmbed: "https://open.spotify.com/embed/track/5NKIPa895NFo7ZkMil78sW",
     genius: "https://genius.com/Ferroypv-drill-lyrics"
   }
 ];
@@ -209,26 +211,26 @@ function renderProductions() {
     const links = [];
 
     if (p.streaming) {
-      links.push(`
-        <a href="${safe(p.streaming)}"
-           target="_blank"
-           rel="noopener noreferrer">SPOTIFY ↗</a>
-      `);
+      links.push(
+        `<a href="${safe(p.streaming)}"
+            target="_blank"
+            rel="noopener noreferrer">SPOTIFY ↗</a>`
+      );
     }
 
     if (p.genius) {
-      links.push(`
-        <a href="${safe(p.genius)}"
-           target="_blank"
-           rel="noopener noreferrer">GENIUS ↗</a>
-      `);
+      links.push(
+        `<a href="${safe(p.genius)}"
+            target="_blank"
+            rel="noopener noreferrer">GENIUS ↗</a>`
+      );
     }
 
     const row = document.createElement("article");
     row.className = "production-row";
 
     row.innerHTML = `
-      <div>
+      <div class="production-info">
         <h3>${safe(p.title)}</h3>
         <p>
           ${safe(p.artist)}
@@ -240,23 +242,43 @@ function renderProductions() {
       <div class="production-links">
         ${links.join("")}
       </div>
+
+      ${
+        p.spotifyEmbed
+          ? `<iframe
+               class="spotify-embed"
+               style="border-radius:12px; margin-top:12px;"
+               src="${safe(p.spotifyEmbed)}"
+               width="100%"
+               height="152"
+               frameborder="0"
+               allowfullscreen
+               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+               loading="lazy">
+             </iframe>`
+          : ""
+      }
     `;
 
     target.appendChild(row);
   });
 }
 
-yearSelect.addEventListener("click", e => {
-  const btn = e.target.closest("[data-year]");
-  if (!btn) return;
+if (yearSelect) {
+  yearSelect.addEventListener("click", e => {
+    const btn = e.target.closest("[data-year]");
+    if (!btn) return;
 
-  activeYear = Number(btn.dataset.year);
+    activeYear = Number(btn.dataset.year);
 
-  renderYears();
-  renderBeats();
-});
+    renderYears();
+    renderBeats();
+  });
+}
 
-search.addEventListener("input", renderBeats);
+if (search) {
+  search.addEventListener("input", renderBeats);
+}
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Warsaw",
@@ -283,20 +305,26 @@ const zoneLabel = new Intl.DateTimeFormat("en-GB", {
 function updateClocks() {
   const now = new Date();
 
-  document.querySelector("#local-date").textContent =
-    dateFormatter.format(now);
+  const localDate = document.querySelector("#local-date");
+  const localTime = document.querySelector("#local-time");
+  const localZone = document.querySelector("#local-zone");
+  const footerYear = document.querySelector("#footer-year");
 
-  document.querySelector("#local-time").textContent =
-    timeFormatter.format(now);
+  if (localDate) localDate.textContent = dateFormatter.format(now);
+  if (localTime) localTime.textContent = timeFormatter.format(now);
 
-  document.querySelector("#local-zone").textContent =
-    `WARSAW / ${zoneLabel} / LIVE SYSTEM CLOCK`;
+  if (localZone) {
+    localZone.textContent =
+      `WARSAW / ${zoneLabel} / LIVE SYSTEM CLOCK`;
+  }
 
-  document.querySelector("#footer-year").textContent =
-    new Intl.DateTimeFormat("en", {
-      year: "numeric",
-      timeZone: "Europe/Warsaw"
-    }).format(now);
+  if (footerYear) {
+    footerYear.textContent =
+      new Intl.DateTimeFormat("en", {
+        year: "numeric",
+        timeZone: "Europe/Warsaw"
+      }).format(now);
+  }
 
   document.querySelectorAll("[data-clock]").forEach(el => {
     el.textContent = new Intl.DateTimeFormat("en-GB", {
@@ -380,6 +408,12 @@ playerStyle.textContent = `
   letter-spacing: 1.5px;
   color: #b7ff00;
   text-align: right;
+}
+
+.spotify-embed {
+  display: block;
+  border: 0;
+  max-width: 100%;
 }
 
 @media (max-width: 600px) {
