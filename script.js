@@ -3,9 +3,9 @@ const BEATS = [
   {
     year: 2024,
     title: "h0ll0w",
-    type: "BEAT",
+    type: "OFFSALE",
     audio: "assets/beats/h0ll0w.mp3",
-    tags: "dark / gaming"
+    tags: "A minor / 128 BPM"
   }
 ];
 
@@ -39,6 +39,13 @@ function renderYears() {
   });
 }
 
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
 function renderBeats() {
   document.querySelector("#archive-label").textContent =
     `/BEATS/${activeYear}`;
@@ -61,21 +68,83 @@ function renderBeats() {
     const row = document.createElement("article");
     row.className = "beat-row";
 
-    const audio = b.audio
-      ? `<audio controls preload="none" src="${safe(b.audio)}">Audio unavailable.</audio>
-         <a href="${safe(b.audio)}" download>DOWNLOAD ↧</a>`
-      : "";
-
     row.innerHTML = `
       <div class="track-num">${String(i + 1).padStart(2, "0")}</div>
-      <div>
+      <div class="beat-content">
         <div class="track-title">${safe(b.title)}</div>
         <div class="track-meta">${safe(b.type)} / ${safe(b.tags)}</div>
-        ${audio}
+        ${
+          b.audio
+            ? `<div class="custom-player">
+                 <button class="play-button" type="button" aria-label="Play">▶</button>
+                 <span class="player-status">READY</span>
+                 <div class="player-track"><div class="player-progress"></div></div>
+                 <span class="player-time">0:00</span>
+               </div>`
+            : ""
+        }
       </div>
     `;
 
     beatList.appendChild(row);
+
+    if (!b.audio) return;
+
+    const player = row.querySelector(".custom-player");
+    const audio = new Audio(b.audio);
+    audio.preload = "none";
+
+    const playButton = player.querySelector(".play-button");
+    const status = player.querySelector(".player-status");
+    const progress = player.querySelector(".player-progress");
+    const time = player.querySelector(".player-time");
+
+    playButton.addEventListener("click", async () => {
+      if (audio.paused) {
+        document.querySelectorAll(".custom-player").forEach(other => {
+          if (other !== player && other._audio) {
+            other._audio.pause();
+            other._audio.currentTime = 0;
+            other.querySelector(".play-button").textContent = "▶";
+            other.querySelector(".player-status").textContent = "READY";
+            other.querySelector(".player-progress").style.width = "0%";
+            other.querySelector(".player-time").textContent = "0:00";
+          }
+        });
+
+        try {
+          await audio.play();
+          playButton.textContent = "Ⅱ";
+          status.textContent = "PLAYING";
+        } catch {
+          status.textContent = "UNAVAILABLE";
+        }
+      } else {
+        audio.pause();
+        playButton.textContent = "▶";
+        status.textContent = "PAUSED";
+      }
+    });
+
+    player._audio = audio;
+
+    audio.addEventListener("timeupdate", () => {
+      progress.style.width = `${
+        audio.duration ? (audio.currentTime / audio.duration) * 100 : 0
+      }%`;
+      time.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener("ended", () => {
+      playButton.textContent = "▶";
+      status.textContent = "FINISHED";
+      progress.style.width = "0%";
+      time.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("error", () => {
+      status.textContent = "UNAVAILABLE";
+    });
   });
 }
 
@@ -182,6 +251,49 @@ function updateClocks() {
     }).format(now);
   });
 }
+
+const playerStyle = document.createElement("style");
+playerStyle.textContent = `
+.custom-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  max-width: 460px;
+  font-family: monospace;
+  font-size: 11px;
+}
+.play-button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  width: 34px;
+  height: 30px;
+  cursor: pointer;
+}
+.player-status {
+  min-width: 62px;
+  letter-spacing: 1px;
+}
+.player-track {
+  flex: 1;
+  height: 3px;
+  background: currentColor;
+  opacity: .3;
+  overflow: hidden;
+}
+.player-progress {
+  width: 0%;
+  height: 100%;
+  background: currentColor;
+  opacity: 1;
+}
+.player-time {
+  min-width: 34px;
+  text-align: right;
+}
+`;
+document.head.appendChild(playerStyle);
 
 renderYears();
 renderBeats();
