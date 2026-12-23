@@ -2,58 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="Younglezak — producer archive, beats and productions.">
-<title>YOUNGLEZAK® — Producer Archive</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--bg:#090909;--panel:#111;--ink:#f2f0ed;--muted:#9a9998;--red:#ff3038;--line:#393939;--acid:#d4ff3f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-a{color:inherit;text-decoration:none}.wrap{width:min(1200px,calc(100% - 40px));margin:auto}.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.13em;font-size:11px}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:700;font-size:20px;line-height:.9;letter-spacing:-.07em}.brand span{color:var(--red)}nav{display:flex;gap:30px;align-items:center}nav a{font:11px 'Space Mono',monospace;letter-spacing:.13em;color:#d0d0d0}nav a:hover,.red{color:var(--red)}
-.hero{min-height:450px;position:relative;display:flex;align-items:center;border-bottom:1px solid var(--line);overflow:hidden}.hero:after{content:"YL";position:absolute;right:-20px;top:-100px;font-size:clamp(280px,44vw,570px);font-weight:700;letter-spacing:-.13em;color:#151515;line-height:1;z-index:0;transform:rotate(-8deg);text-shadow:10px 0 #111,14px 0 #181818}.hero-content{position:relative;z-index:1;padding:70px 0}.eyebrow{color:var(--red);margin-bottom:20px}.hero h1{font-size:clamp(56px,10vw,128px);line-height:.78;letter-spacing:-.095em;margin:0 0 28px;font-weight:700;max-width:900px}.hero h1 em{font-style:normal;color:var(--red);text-shadow:3px 0 #ff303855,-3px 0 #d4ff3f44}.hero p{max-width:500px;color:#b5b4b1;font-size:15px;line-height:1.7}.hero-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid #666;padding:13px 16px;font:11px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);cursor:pointer}.btn:hover{background:var(--red);border-color:var(--red);color:#fff}.btn.primary{background:var(--red);border-color:var(--red)}.section{padding:58px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}.section-head h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.07em;line-height:1;margin:0}.section-head .rule{height:1px;background:var(--line);flex:1}.section-head .mono{color:var(--muted)}
-.years{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.year-card{position:relative;min-height:150px;padding:20px;border:1px solid #4a4a4a;background:linear-gradient(135deg,#151515,#0b0b0b 60%,#1b1112);overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);transition:.2s}.year-card:before{content:attr(data-ghost);position:absolute;right:-8px;bottom:-45px;font-size:150px;font-weight:700;letter-spacing:-.12em;color:#1c1c1c;transition:.2s}.year-card:hover,.year-card.active{border-color:var(--red);transform:translateY(-3px)}.year-card.active:before{color:#291011}.year-card strong{position:relative;font-size:clamp(40px,6vw,65px);letter-spacing:-.09em}.year-card small{position:relative;display:block;margin-top:10px;color:var(--muted);font:10px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.year-card .arrow{position:absolute;right:18px;top:20px;font-size:24px;color:var(--red)}
-.archive-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:26px 0 14px;flex-wrap:wrap}.search{background:#101010;border:1px solid #3b3b3b;padding:12px 14px;color:var(--ink);font:12px 'Space Mono',monospace;min-width:min(100%,260px);outline:none}.search:focus{border-color:var(--red)}.tracklist{border-top:1px solid var(--line)}.track{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:16px;padding:17px 4px;border-bottom:1px solid var(--line)}.track-no{font:12px 'Space Mono',monospace;color:var(--red)}.track-title{font-size:18px;font-weight:600;letter-spacing:-.03em}.track-meta{font:10px 'Space Mono',monospace;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.08em}.track-actions{display:flex;gap:8px;align-items:center}.iconbtn{border:1px solid #444;background:transparent;color:var(--ink);padding:10px 12px;cursor:pointer;font:10px 'Space Mono',monospace;text-transform:uppercase}.iconbtn:hover{border-color:var(--red);color:var(--red)}audio{width:100%;height:34px;margin-top:10px;filter:invert(.88) hue-rotate(180deg)}.empty{padding:28px 4px;color:var(--muted);font:12px 'Space Mono',monospace}
-.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:48px}.production{display:grid;grid-template-columns:1fr auto;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);align-items:center}.production h3{margin:0;font-size:17px;letter-spacing:-.03em}.production p{margin:5px 0 0;color:var(--muted);font:10px 'Space Mono',monospace;text-transform:uppercase}.prod-links{display:flex;gap:14px;font:10px 'Space Mono',monospace;text-transform:uppercase}.prod-links a{border-bottom:1px solid #777;padding-bottom:3px}.prod-links a:hover{color:var(--red);border-color:var(--red)}
-.about-box{border:1px solid var(--line);padding:26px;background:linear-gradient(135deg,#121212,#0a0a0a);position:relative;overflow:hidden}.about-box:after{content:"GLITCH / TEXTURE / SOUND";position:absolute;right:-20px;bottom:15px;color:#1b1b1b;font:700 29px 'Space Mono',monospace;white-space:nowrap;transform:rotate(-8deg)}.about-box h3{font-size:30px;letter-spacing:-.06em;margin:0 0 16px}.about-box p{position:relative;z-index:1;color:#b8b7b4;line-height:1.8;font-size:14px}.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}.socials a{border:1px solid #444;padding:9px 11px;font:10px 'Space Mono',monospace;text-transform:uppercase}.socials a:hover{border-color:var(--red);color:var(--red)}
-.note{border:1px dashed #555;padding:18px;color:#aaa;font:11px/1.7 'Space Mono',monospace;margin-top:20px}.footer{padding:25px 0 38px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font:10px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.flicker{animation:flicker 5s infinite}@keyframes flicker{0%,94%,96%,100%{opacity:1}95%{opacity:.55}97%{opacity:.82}}.marquee{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:11px 0;color:#6b6b6b;font:10px 'Space Mono',monospace;letter-spacing:.2em}.marquee span{display:inline-block;animation:scroll 25s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
-@media(max-width:760px){.topbar{height:auto;min-height:70px;align-items:flex-start;padding:20px 0;flex-direction:column}nav{gap:16px;flex-wrap:wrap}.hero{min-height:390px}.hero-content{padding:55px 0}.years{grid-template-columns:1fr}.year-card{min-height:112px}.year-card:before{font-size:115px;bottom:-36px}.two-col{grid-template-columns:1fr;gap:32px}.track{grid-template-columns:28px 1fr;gap:10px}.track-actions{grid-column:2;justify-content:flex-start}.track-title{font-size:16px}.section{padding:42px 0}.prod-links{gap:9px}.section-head{gap:12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07091c">
+<meta name="description" content="Younglezak aka prodbylezak — producer archive, beats and productions.">
+<title>YOUNGLEZAK® — MEMORY CARD 01</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap topbar">
-  <a class="brand" href="#home" aria-label="Younglezak home">YOUNGLEZAK<span>®</span><br><span style="font:9px 'Space Mono',monospace;letter-spacing:.18em">PRODBYLEZAK</span></a>
-  <nav><a href="#home">HOME</a><a href="#beats">BEATS</a><a href="#productions">PRODUCTIONS</a><a href="#about">ABOUT</a></nav>
-</header>
-<main>
-<section class="wrap hero" id="home"><div class="hero-content">
-  <div class="eyebrow mono flicker">INDEPENDENT PRODUCER / POLAND</div>
-  <h1>SOUND<br>WITHOUT<br><em>PERMISSION.</em></h1>
-  <p>Younglezak aka prodbylezak. A living archive of beats, ideas and productions — sorted by year, built from the noise up.</p>
-  <div class="hero-links"><a class="btn primary" href="#beats">EXPLORE THE ARCHIVE ↘</a><a class="btn" href="#productions">SELECTED PRODUCTIONS ↗</a></div>
-</div></section>
-<div class="marquee"><span>YOUNGLEZAK® — PRODBYLEZAK — BEATS / PRODUCTIONS / ARCHIVE / YOUNGLEZAK® — PRODBYLEZAK — BEATS / PRODUCTIONS / ARCHIVE / </span></div>
-<section class="wrap section" id="beats">
-  <div class="section-head"><h2>BEAT ARCHIVE</h2><div class="rule"></div><span class="mono">SELECT A YEAR ↘</span></div>
-  <div class="years" id="yearCards"></div>
-  <div class="archive-tools"><div class="mono" id="archiveLabel">2026 / BEAT ARCHIVE</div><input id="search" class="search" type="search" placeholder="SEARCH BEATS..." aria-label="Search beats"></div>
-  <div class="tracklist" id="beatList"></div>
-  <div class="note">HOW TO ADD YOUR BEATS: put audio files in <b>assets/beats/</b>, then edit the <b>BEATS</b> list in <b>script.js</b>. Use filenames without spaces if possible. Changes appear online after you upload/commit the files to GitHub.</div>
-</section>
-<section class="wrap section" id="productions">
- <div class="section-head"><h2>PRODUCTIONS</h2><div class="rule"></div><span class="mono">RELEASE LOG</span></div>
- <div id="productionList"></div>
- <div class="note">Replace the sample entries in <b>script.js</b> with real song titles, artists, years, and links to streaming services and Genius. Sample entries are clearly marked as placeholders.</div>
-</section>
-<section class="wrap section" id="about">
- <div class="two-col">
-  <div><div class="section-head"><h2>ABOUT</h2><div class="rule"></div></div><div class="about-box"><h3>YOUNGLEZAK<span class="red">®</span></h3><p>Producer alias: <b>prodbylezak</b><br>Independent producer building a personal archive of sounds, beats and released work.</p><p>This space documents the process — year by year. Experimental textures, distorted edges, and ideas in progress.</p><div class="socials"><a href="#" data-placeholder-link>SoundCloud ↗</a><a href="#" data-placeholder-link>YouTube ↗</a><a href="#" data-placeholder-link>Instagram ↗</a></div></div></div>
-  <div><div class="section-head"><h2>CONTACT</h2><div class="rule"></div></div><div class="about-box"><div class="mono red">OPEN FOR SELECT COLLABS</div><p>For beats, production credits or collaborations, add your preferred contact link below. Keep private details off the public page.</p><div class="socials"><a href="mailto:hello@example.com">EMAIL ↗</a></div></div></div>
- </div>
-</section>
-</main>
-<footer class="wrap footer"><span>© <span id="yearNow"></span> YOUNGLEZAK / PRODBYLEZAK</span><span>MADE OF NOISE <span class="red">■</span> BUILT TO EVOLVE</span><a href="#home">BACK TO TOP ↑</a></footer>
+<div class="crt" aria-hidden="true"></div>
+<div class="screen">
+  <header class="hud">
+    <a class="ps2-mark" href="#home" aria-label="Younglezak home"><span>PS2</span><small>PERSONAL SOUND ARCHIVE</small></a>
+    <div class="clock" aria-live="off">
+      <div id="local-date">--/--/----</div>
+      <div id="local-time">--:--:--</div>
+      <small id="local-zone">LOCAL SYSTEM TIME</small>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="start-screen">
+      <nav class="menu" aria-label="Main menu">
+        <a class="menu-item selected" href="#beats"><span class="menu-icon cube-icon">◇</span><span>Beats</span><b>▶</b></a>
+        <a class="menu-item" href="#productions"><span class="menu-icon disc-icon">◉</span><span>Productions</span></a>
+        <a class="menu-item" href="#about"><span class="menu-icon info-icon">i</span><span>About</span></a>
+        <a class="menu-item" href="#contact"><span class="menu-icon card-icon">▤</span><span>Contact</span></a>
+        <div class="menu-hint">↑ ↓ SELECT &nbsp; · &nbsp; ENTER OPEN</div>
+      </nav>
+
+      <div class="floating-cubes" aria-hidden="true">
+        <div class="cube cube-one"><span>YL</span></div>
+        <div class="cube cube-two"></div>
+        <div class="cube cube-three"><span>♫</span></div>
+        <div class="cube cube-four"></div>
+      </div>
+
+      <div class="identity">
+        <div class="system-label">PRODUCER ARCHIVE / MEMORY CARD 01</div>
+        <h1>Younglezak<sup>®</sup></h1>
+        <p class="aka">aka prodbylezak</p>
+        <p class="tagline">Producer Archive</p>
+        <div class="identity-bottom"><span class="signal"></span> EXPERIMENTAL GLITCH / TEXTURES / SOUND</div>
+      </div>
+    </section>
+
+    <footer class="console-footer">
+      <div class="memory-card"><span class="card-symbol">▯</span><div><span>Memory Card (PS2) / 1</span><strong>YOUNGLEZAK</strong><small>BEAT ARCHIVE / <span id="beat-count">0</span> FILES</small></div></div>
+      <div class="button-legend"><span><i class="cross">×</i> Enter</span><span><i class="circle">○</i> Back</span><span><i class="triangle">△</i> Options</span></div>
+    </footer>
+  </main>
+
+  <section class="content-section" id="beats">
+    <div class="section-top"><span class="eyebrow">01 / MEMORY CARD</span><h2>Beat archive</h2><p>Select a year to open the saved files.</p></div>
+    <div class="year-select" id="year-select">
+      <button class="year-button active" data-year="2026"><small>DIRECTORY</small><strong>2026</strong><span>OPEN FILES ↗</span></button>
+      <button class="year-button" data-year="2025"><small>DIRECTORY</small><strong>2025</strong><span>OPEN FILES ↗</span></button>
+      <button class="year-button" data-year="2024"><small>DIRECTORY</small><strong>2024</strong><span>OPEN FILES ↗</span></button>
+    </div>
+    <div class="archive-bar"><span id="archive-label">/BEATS/2026</span><input id="beat-search" type="search" placeholder="SEARCH FILES..." aria-label="Search beats"></div>
+    <div id="beat-list" class="beat-list"></div>
+    <p class="small-note">TO ADD AUDIO: upload MP3/WAV files to <code>assets/beats/</code> and add their paths in <code>script.js</code>.</p>
+  </section>
+
+  <section class="content-section" id="productions">
+    <div class="section-top"><span class="eyebrow">02 / RELEASE DATABASE</span><h2>Productions</h2><p>Released tracks and production credits.</p></div>
+    <div id="production-list" class="production-list"></div>
+  </section>
+
+  <section class="content-section about-grid" id="about">
+    <div class="section-top"><span class="eyebrow">03 / PROFILE DATA</span><h2>About</h2></div>
+    <div class="about-box"><div class="about-stamp">YL<br>®</div><div><h3>Younglezak <span>✳</span></h3><p class="mono">ALIAS: PRODBYLEZAK<br>ROLE: MUSIC PRODUCER<br>STYLE: EXPERIMENTAL / GLITCH / TEXTURES</p><p>Personal sound archive. Beats, experiments and released work collected across different eras.</p></div></div>
+  </section>
+
+  <section class="content-section" id="contact">
+    <div class="section-top"><span class="eyebrow">04 / CONNECTION PORT</span><h2>Contact</h2><p>Find me online or reach out about productions.</p></div>
+    <div class="contact-links">
+      <a href="#" data-placeholder>SoundCloud ↗</a><a href="#" data-placeholder>YouTube ↗</a><a href="#" data-placeholder>Instagram ↗</a><a href="mailto:hello@example.com">Email ↗</a>
+    </div>
+  </section>
+
+  <section class="content-section world-clock-section" id="world-clock">
+    <div class="section-top"><span class="eyebrow">05 / GLOBAL SYSTEM CLOCK</span><h2>World time</h2><p>Live clocks for selected time zones, updated every second.</p></div>
+    <div class="world-clocks">
+      <div class="world-clock"><small>POLAND / WARSAW</small><strong data-clock="Europe/Warsaw">--:--:--</strong><span data-date="Europe/Warsaw">--/--/----</span></div>
+      <div class="world-clock"><small>UNITED KINGDOM / LONDON</small><strong data-clock="Europe/London">--:--:--</strong><span data-date="Europe/London">--/--/----</span></div>
+      <div class="world-clock"><small>USA / LOS ANGELES</small><strong data-clock="America/Los_Angeles">--:--:--</strong><span data-date="America/Los_Angeles">--/--/----</span></div>
+      <div class="world-clock"><small>JAPAN / TOKYO</small><strong data-clock="Asia/Tokyo">--:--:--</strong><span data-date="Asia/Tokyo">--/--/----</span></div>
+      <div class="world-clock"><small>UTC / UNIVERSAL</small><strong data-clock="UTC">--:--:--</strong><span data-date="UTC">--/--/----</span></div>
+    </div>
+    <p class="small-note">CLOCK SOURCE: YOUR DEVICE'S LIVE CLOCK + INTERNATIONAL TIME ZONE DATABASE. If your device clock is incorrect, the displayed time may also be incorrect.</p>
+  </section>
+
+  <footer class="bottom-footer"><span>© <span id="footer-year">----</span> YOUNGLEZAK® / PRODBYLEZAK</span><span>END OF DATA <b>■</b></span><a href="#home">↑ BACK TO TOP</a></footer>
+</div>
 <script src="script.js"></script>
-</body></html>
+</body>
+</html>

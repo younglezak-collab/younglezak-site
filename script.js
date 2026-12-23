@@ -1,71 +1,69 @@
-// YOUNGLEZAK site content
-// Add beats by copying an object below. Audio paths are relative to this project.
-// Example: audio: "assets/beats/my-beat.mp3"
+// YOUNGLEZAK® — PS2-era archive. Replace placeholder content with your own.
 const BEATS = [
-  // Replace these examples with your own beat files and titles.
-  { year: 2026, title: "GLASS TEETH (DEMO)", type: "UNRELEASED / DEMO", audio: "", tags: "experimental, trap" },
-  { year: 2026, title: "NO SIGNAL", type: "BEAT ARCHIVE", audio: "", tags: "rage, glitch" },
-  { year: 2025, title: "DUST IN THE BUFFER", type: "BEAT ARCHIVE", audio: "", tags: "ambient, trap" },
-  { year: 2025, title: "REDLINE_04", type: "BEAT ARCHIVE", audio: "", tags: "rage, distorted" },
-  { year: 2024, title: "FIRST CONTACT", type: "EARLY ARCHIVE", audio: "", tags: "archive" }
+  {year:2026,title:"PLACEHOLDER BEAT 01",type:"UNRELEASED",audio:"",tags:"glitch / experimental"},
+  {year:2026,title:"PLACEHOLDER BEAT 02",type:"BEAT ARCHIVE",audio:"",tags:"textures"},
+  {year:2025,title:"PLACEHOLDER BEAT 01",type:"BEAT ARCHIVE",audio:"",tags:"experimental"},
+  {year:2024,title:"EARLY ARCHIVE 01",type:"EARLY ARCHIVE",audio:"",tags:"first era"}
 ];
-
 const PRODUCTIONS = [
-  // Replace placeholder entries with real releases and URLs.
-  { title: "YOUR TRACK TITLE", artist: "ARTIST NAME", year: "2026", role: "PRODUCER", streaming: "", genius: "" },
-  { title: "ANOTHER RELEASE", artist: "ARTIST NAME", year: "2025", role: "PRODUCER / CO-PRODUCER", streaming: "", genius: "" }
+  {title:"TRACK TITLE",artist:"ARTIST NAME",year:"2026",role:"PRODUCER",streaming:"",genius:""},
+  {title:"TRACK TITLE",artist:"ARTIST NAME",year:"2025",role:"CO-PRODUCER",streaming:"",genius:""}
 ];
-
-const years = [2026, 2025, 2024];
-let activeYear = 2026;
-const yearCards = document.querySelector("#yearCards");
-const beatList = document.querySelector("#beatList");
-const archiveLabel = document.querySelector("#archiveLabel");
-const search = document.querySelector("#search");
-
-function renderYears() {
-  yearCards.innerHTML = "";
-  years.forEach((year, i) => {
-    const count = BEATS.filter(b => b.year === year).length;
-    const button = document.createElement("button");
-    button.className = "year-card" + (activeYear === year ? " active" : "");
-    button.dataset.ghost = String(year).slice(-2);
-    button.innerHTML = `<span class="arrow">↗</span><strong>${year}</strong><small>${count} archive ${count === 1 ? "entry" : "entries"}</small>`;
-    button.addEventListener("click", () => { activeYear = year; renderYears(); renderBeats(); });
-    yearCards.appendChild(button);
+const years=[2026,2025,2024];
+let activeYear=2026;
+const yearSelect=document.querySelector("#year-select");
+const beatList=document.querySelector("#beat-list");
+const search=document.querySelector("#beat-search");
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderYears(){
+  document.querySelectorAll(".year-button").forEach(btn=>{
+    const year=Number(btn.dataset.year);
+    btn.classList.toggle("active",year===activeYear);
+    const count=BEATS.filter(b=>b.year===year).length;
+    btn.querySelector("span").textContent=`${count} FILE${count===1?"":"S"} / OPEN ↗`;
   });
 }
-function renderBeats() {
-  archiveLabel.textContent = `${activeYear} / BEAT ARCHIVE`;
-  const q = search.value.trim().toLowerCase();
-  const items = BEATS.filter(b => b.year === activeYear && `${b.title} ${b.type} ${b.tags || ""}`.toLowerCase().includes(q));
-  beatList.innerHTML = "";
-  if (!items.length) {
-    beatList.innerHTML = `<div class="empty">NO BEATS FOUND FOR THIS YEAR. ADD YOUR AUDIO AND METADATA IN SCRIPT.JS.</div>`;
-    return;
-  }
-  items.forEach((beat, i) => {
-    const row = document.createElement("article");
-    row.className = "track";
-    const audio = beat.audio ? `<audio controls preload="none" src="${escapeAttr(beat.audio)}">Your browser does not support audio.</audio>` : "";
-    row.innerHTML = `<div class="track-no">${String(i + 1).padStart(2, "0")}</div><div><div class="track-title">${escapeHTML(beat.title)}</div><div class="track-meta">${escapeHTML(beat.type || "BEAT")} ${beat.tags ? " / " + escapeHTML(beat.tags) : ""}</div>${audio}</div><div class="track-actions">${beat.audio ? `<a class="iconbtn" href="${escapeAttr(beat.audio)}" download>DOWNLOAD ↧</a>` : `<span class="mono" style="color:#666">AUDIO NOT ADDED</span>`}</div>`;
+function renderBeats(){
+  document.querySelector("#archive-label").textContent=`/BEATS/${activeYear}`;
+  const q=search.value.trim().toLowerCase();
+  const items=BEATS.filter(b=>b.year===activeYear&&`${b.title} ${b.type} ${b.tags||""}`.toLowerCase().includes(q));
+  beatList.innerHTML="";
+  if(!items.length){beatList.innerHTML='<div class="empty">NO FILES FOUND — ADD BEATS TO SCRIPT.JS</div>';return;}
+  items.forEach((b,i)=>{
+    const row=document.createElement("article");row.className="beat-row";
+    const audio=b.audio?`<audio controls preload="none" src="${safe(b.audio)}">Audio playback is not supported.</audio><a href="${safe(b.audio)}" download>DOWNLOAD FILE ↧</a>`:"";
+    row.innerHTML=`<div class="track-num">${String(i+1).padStart(2,"0")}</div><div><div class="track-title">${safe(b.title)}</div><div class="track-meta">${safe(b.type||"BEAT")} / ${safe(b.tags||"")}</div>${audio||'<div class="track-meta">AUDIO FILE NOT ADDED YET</div>'}</div>`;
     beatList.appendChild(row);
   });
 }
-function renderProductions() {
-  const list = document.querySelector("#productionList");
-  list.innerHTML = "";
-  PRODUCTIONS.forEach((p, i) => {
-    const row = document.createElement("article");
-    row.className = "production";
-    const link = (url, label) => url ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>` : `<span style="color:#666">${label}</span>`;
-    row.innerHTML = `<div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.artist)} / ${escapeHTML(p.year)} / ${escapeHTML(p.role || "PRODUCTION")}</p></div><div class="prod-links">${link(p.streaming,"STREAMING")}${link(p.genius,"GENIUS")}</div>`;
-    list.appendChild(row);
+function renderProductions(){
+  const target=document.querySelector("#production-list");target.innerHTML="";
+  PRODUCTIONS.forEach(p=>{
+    const links=[];
+    links.push(p.streaming?`<a href="${safe(p.streaming)}" target="_blank" rel="noopener noreferrer">STREAMING ↗</a>`:'<span>STREAMING —</span>');
+    links.push(p.genius?`<a href="${safe(p.genius)}" target="_blank" rel="noopener noreferrer">GENIUS ↗</a>`:'<span>GENIUS —</span>');
+    const row=document.createElement("article");row.className="production-row";
+    row.innerHTML=`<div><h3>${safe(p.title)}</h3><p>${safe(p.artist)} / ${safe(p.year)} / ${safe(p.role||"PRODUCER")}</p></div><div class="production-links">${links.join("")}</div>`;
+    target.appendChild(row);
   });
 }
-function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function escapeAttr(s) { return escapeHTML(s); }
-search.addEventListener("input", renderBeats);
-document.querySelectorAll("[data-placeholder-link]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); alert("Edit this social link in index.html and add your real profile URL."); }));
-document.querySelector("#yearNow").textContent = new Date().getFullYear();
-renderYears(); renderBeats(); renderProductions();
+yearSelect.addEventListener("click",e=>{const btn=e.target.closest("[data-year]");if(!btn)return;activeYear=Number(btn.dataset.year);renderYears();renderBeats();});
+search.addEventListener("input",renderBeats);
+document.querySelectorAll("[data-placeholder]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();alert("Edit this link in index.html and add your real profile URL.");}));
+const dateFormatter=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Warsaw",day:"2-digit",month:"2-digit",year:"numeric"});
+const timeFormatter=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Warsaw",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const zoneLabel=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Warsaw",timeZoneName:"short"}).formatToParts(new Date()).find(p=>p.type==="timeZoneName")?.value||"Europe/Warsaw";
+function updateClocks(){
+  const now=new Date();
+  document.querySelector("#local-date").textContent=dateFormatter.format(now);
+  document.querySelector("#local-time").textContent=timeFormatter.format(now);
+  document.querySelector("#local-zone").textContent=`WARSAW / ${zoneLabel} / LIVE SYSTEM CLOCK`;
+  document.querySelector("#footer-year").textContent=new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"Europe/Warsaw"}).format(now);
+  document.querySelectorAll("[data-clock]").forEach(el=>{
+    el.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:el.dataset.clock,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);
+  });
+  document.querySelectorAll("[data-date]").forEach(el=>{
+    el.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:el.dataset.date,day:"2-digit",month:"2-digit",year:"numeric"}).format(now);
+  });
+}
+renderYears();renderBeats();renderProductions();updateClocks();setInterval(updateClocks,1000);

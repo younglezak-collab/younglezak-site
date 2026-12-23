@@ -1,32 +1,18 @@
-# Younglezak / prodbylezak — Producer Archive
+# Younglezak® / prodbylezak — PS2-era Producer Archive
 
-A no-build static website designed for GitHub Pages.
+Static GitHub Pages website inspired by early-2000s console menus, blue CRT scanlines, floating translucent cubes, and a memory-card archive.
 
-## Files
-- `index.html` — page structure and about/social links
-- `style.css` is embedded in `index.html` for easy editing
-- `script.js` — beat archive and productions data
-- `assets/beats/` — put your audio files here
+## Live date and world clocks
+The date/time uses the visitor's device clock, formatted for Warsaw. World clocks use `Intl.DateTimeFormat` with IANA time zones and update every second. If a device's clock is wrong, the displayed time may be wrong too.
 
-## Add a beat
-1. Copy your MP3/WAV file into `assets/beats/`.
-2. Open `script.js`.
-3. Add an object to `BEATS`, for example:
-   `{ year: 2026, title: "MY BEAT", type: "UNRELEASED", audio: "assets/beats/my-beat.mp3", tags: "rage, dark" }`
-4. Make sure the filename and path match exactly.
-5. Upload/commit the changed files to GitHub.
+## Add beats
+1. Upload MP3/WAV files to `assets/beats/`.
+2. Edit the `BEATS` array in `script.js`.
+3. Set `audio: "assets/beats/your-file.mp3"` and ensure the filename matches exactly.
+4. Commit the changes.
 
-## Add a production
-In `script.js`, replace the examples in `PRODUCTIONS` with real entries:
-`{ title: "TRACK TITLE", artist: "ARTIST", year: "2026", role: "PRODUCER", streaming: "https://...", genius: "https://..." }`
+## Add productions
+Edit the `PRODUCTIONS` array in `script.js`, setting real track, artist, year, role, streaming, and genius values.
 
-## Change profile links
-Edit the social links in `index.html` and replace `#` / placeholder email with your own public links. Do not publish private contact details.
-
-## Publish on GitHub Pages
-1. Create a GitHub repository named `younglezak-site` (or any available name).
-2. Upload the contents of this folder, not the outer folder itself. `index.html` should be in the repository root.
-3. In repository Settings → Pages, choose **Deploy from a branch**, select `main` and `/(root)`, then Save.
-4. Wait for the deployment. GitHub shows the public URL in Settings → Pages.
-
-GitHub Pages is public. Do not upload private files, passwords, or anything you don't want everyone to see.
+## Update GitHub Pages
+Upload/replace `index.html`, `style.css`, `script.js`, and `README.md` in the root of the existing repository. Keep `.nojekyll`. Commit the changes; GitHub Pages redeploys automatically.
