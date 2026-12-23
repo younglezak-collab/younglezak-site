@@ -9,7 +9,26 @@ const BEATS = [
   }
 ];
 
-const PRODUCTIONS = [];
+const PRODUCTIONS = [
+  {
+    title: "TRACK",
+    artist: "Ferro",
+    year: 2025,
+    date: "09 JUL 2025",
+    role: "PRODUCER",
+    streaming: "https://open.spotify.com/album/2K0pWRQ0ijbssyh0375FG3",
+    genius: "https://genius.com/Ferroypv-track-lyrics"
+  },
+  {
+    title: "DRILL",
+    artist: "Ferro",
+    year: 2025,
+    date: "16 MAY 2025",
+    role: "PRODUCER",
+    streaming: "https://open.spotify.com/track/5NKIPa895NFo7ZkMil78sW",
+    genius: "https://genius.com/Ferroypv-drill-lyrics"
+  }
+];
 
 const years = [2026, 2025, 2024];
 let activeYear = 2024;
@@ -34,15 +53,21 @@ function renderYears() {
     btn.classList.toggle("active", year === activeYear);
 
     const count = BEATS.filter(b => b.year === year).length;
-    btn.querySelector("span").textContent =
-      `${count} FILE${count === 1 ? "" : "S"} / OPEN ↗`;
+    const label = btn.querySelector("span");
+
+    if (label) {
+      label.textContent =
+        `${count} FILE${count === 1 ? "" : "S"} / OPEN ↗`;
+    }
   });
 }
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
+
   const m = Math.floor(seconds / 60);
   const s = Math.floor(seconds % 60);
+
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
@@ -54,7 +79,9 @@ function renderBeats() {
 
   const items = BEATS.filter(b =>
     b.year === activeYear &&
-    `${b.title} ${b.type} ${b.tags || ""}`.toLowerCase().includes(q)
+    `${b.title} ${b.type} ${b.tags || ""}`
+      .toLowerCase()
+      .includes(q)
   );
 
   beatList.innerHTML = "";
@@ -69,7 +96,9 @@ function renderBeats() {
     row.className = "beat-row";
 
     row.innerHTML = `
-      <div class="track-num">${String(i + 1).padStart(2, "0")}</div>
+      <div class="track-num">
+        ${String(i + 1).padStart(2, "0")}
+      </div>
 
       <div class="beat-content">
         <div class="track-title">${safe(b.title)}</div>
@@ -78,9 +107,17 @@ function renderBeats() {
         ${
           b.audio
             ? `<div class="custom-player">
-                 <button class="play-button" type="button" aria-label="Play">▶</button>
+                 <button class="play-button"
+                         type="button"
+                         aria-label="Play">▶</button>
                  <span class="player-status">READY</span>
-                 <input class="player-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Pozycja utworu">
+                 <input class="player-seek"
+                        type="range"
+                        min="0"
+                        max="1000"
+                        value="0"
+                        step="1"
+                        aria-label="Pozycja utworu">
                  <span class="player-time">0:00 / 0:00</span>
                </div>`
             : ""
@@ -104,10 +141,8 @@ function renderBeats() {
     const time = player.querySelector(".player-time");
 
     function updateTime() {
-      const current = formatTime(audio.currentTime);
-      const duration = formatTime(audio.duration);
-
-      time.textContent = `${current} / ${duration}`;
+      time.textContent =
+        `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
 
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
         seek.value = String(
@@ -155,8 +190,7 @@ function renderBeats() {
       playButton.textContent = "▶";
       status.textContent = "FINISHED";
       seek.value = "0";
-      time.textContent =
-        `${formatTime(audio.duration)} / ${formatTime(audio.duration)}`;
+      updateTime();
     });
 
     audio.addEventListener("error", () => {
@@ -175,15 +209,19 @@ function renderProductions() {
     const links = [];
 
     if (p.streaming) {
-      links.push(
-        `<a href="${safe(p.streaming)}" target="_blank" rel="noopener noreferrer">STREAMING ↗</a>`
-      );
+      links.push(`
+        <a href="${safe(p.streaming)}"
+           target="_blank"
+           rel="noopener noreferrer">SPOTIFY ↗</a>
+      `);
     }
 
     if (p.genius) {
-      links.push(
-        `<a href="${safe(p.genius)}" target="_blank" rel="noopener noreferrer">GENIUS ↗</a>`
-      );
+      links.push(`
+        <a href="${safe(p.genius)}"
+           target="_blank"
+           rel="noopener noreferrer">GENIUS ↗</a>
+      `);
     }
 
     const row = document.createElement("article");
@@ -192,9 +230,16 @@ function renderProductions() {
     row.innerHTML = `
       <div>
         <h3>${safe(p.title)}</h3>
-        <p>${safe(p.artist)} / ${safe(p.year)} / ${safe(p.role || "PRODUCER")}</p>
+        <p>
+          ${safe(p.artist)}
+          / ${safe(p.date || p.year)}
+          / ${safe(p.role || "PRODUCER")}
+        </p>
       </div>
-      <div class="production-links">${links.join("")}</div>
+
+      <div class="production-links">
+        ${links.join("")}
+      </div>
     `;
 
     target.appendChild(row);
@@ -206,6 +251,7 @@ yearSelect.addEventListener("click", e => {
   if (!btn) return;
 
   activeYear = Number(btn.dataset.year);
+
   renderYears();
   renderBeats();
 });
@@ -230,7 +276,8 @@ const timeFormatter = new Intl.DateTimeFormat("en-GB", {
 const zoneLabel = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Warsaw",
   timeZoneName: "short"
-}).formatToParts(new Date())
+})
+  .formatToParts(new Date())
   .find(p => p.type === "timeZoneName")?.value || "Europe/Warsaw";
 
 function updateClocks() {
@@ -358,4 +405,5 @@ renderYears();
 renderBeats();
 renderProductions();
 updateClocks();
+
 setInterval(updateClocks, 1000);
