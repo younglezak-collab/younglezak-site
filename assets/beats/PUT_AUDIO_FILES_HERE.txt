@@ -1,0 +1,1 @@
+Put your beat MP3/WAV files in this folder, then add their paths in script.js.
