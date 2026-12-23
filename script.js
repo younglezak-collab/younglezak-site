@@ -5,7 +5,7 @@ const BEATS = [
     title: "h0ll0w",
     type: "OFFSALE",
     audio: "assets/beats/h0ll0w.mp3",
-    tags: "A minor / 128 BPM"
+    tags: "Am / 128 BPM"
   }
 ];
 
@@ -70,20 +70,24 @@ function renderBeats() {
 
     row.innerHTML = `
       <div class="track-num">${String(i + 1).padStart(2, "0")}</div>
+
       <div class="beat-content">
         <div class="track-title">${safe(b.title)}</div>
-        <div class="track-meta">${safe(b.type)} / ${safe(b.tags)}</div>
+        <div class="track-meta">${safe(b.tags || "")}</div>
+
         ${
           b.audio
             ? `<div class="custom-player">
                  <button class="play-button" type="button" aria-label="Play">▶</button>
                  <span class="player-status">READY</span>
-                 <div class="player-track"><div class="player-progress"></div></div>
-                 <span class="player-time">0:00</span>
+                 <input class="player-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Pozycja utworu">
+                 <span class="player-time">0:00 / 0:00</span>
                </div>`
             : ""
         }
       </div>
+
+      <div class="beat-status">${safe(b.type)}</div>
     `;
 
     beatList.appendChild(row);
@@ -92,23 +96,33 @@ function renderBeats() {
 
     const player = row.querySelector(".custom-player");
     const audio = new Audio(b.audio);
-    audio.preload = "none";
+    audio.preload = "metadata";
 
     const playButton = player.querySelector(".play-button");
     const status = player.querySelector(".player-status");
-    const progress = player.querySelector(".player-progress");
+    const seek = player.querySelector(".player-seek");
     const time = player.querySelector(".player-time");
+
+    function updateTime() {
+      const current = formatTime(audio.currentTime);
+      const duration = formatTime(audio.duration);
+
+      time.textContent = `${current} / ${duration}`;
+
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        seek.value = String(
+          Math.round((audio.currentTime / audio.duration) * 1000)
+        );
+      }
+    }
 
     playButton.addEventListener("click", async () => {
       if (audio.paused) {
         document.querySelectorAll(".custom-player").forEach(other => {
           if (other !== player && other._audio) {
             other._audio.pause();
-            other._audio.currentTime = 0;
             other.querySelector(".play-button").textContent = "▶";
-            other.querySelector(".player-status").textContent = "READY";
-            other.querySelector(".player-progress").style.width = "0%";
-            other.querySelector(".player-time").textContent = "0:00";
+            other.querySelector(".player-status").textContent = "PAUSED";
           }
         });
 
@@ -126,25 +140,30 @@ function renderBeats() {
       }
     });
 
-    player._audio = audio;
-
-    audio.addEventListener("timeupdate", () => {
-      progress.style.width = `${
-        audio.duration ? (audio.currentTime / audio.duration) * 100 : 0
-      }%`;
-      time.textContent = formatTime(audio.currentTime);
+    seek.addEventListener("input", () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime =
+          (Number(seek.value) / 1000) * audio.duration;
+        updateTime();
+      }
     });
+
+    audio.addEventListener("loadedmetadata", updateTime);
+    audio.addEventListener("timeupdate", updateTime);
 
     audio.addEventListener("ended", () => {
       playButton.textContent = "▶";
       status.textContent = "FINISHED";
-      progress.style.width = "0%";
-      time.textContent = formatTime(audio.duration);
+      seek.value = "0";
+      time.textContent =
+        `${formatTime(audio.duration)} / ${formatTime(audio.duration)}`;
     });
 
     audio.addEventListener("error", () => {
       status.textContent = "UNAVAILABLE";
     });
+
+    player._audio = audio;
   });
 }
 
@@ -253,17 +272,20 @@ function updateClocks() {
 }
 
 const playerStyle = document.createElement("style");
+
 playerStyle.textContent = `
 .custom-player {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-top: 12px;
-  max-width: 460px;
+  max-width: 560px;
   font-family: monospace;
   font-size: 11px;
 }
+
 .play-button {
+  flex-shrink: 0;
   background: transparent;
   color: inherit;
   border: 1px solid currentColor;
@@ -271,28 +293,65 @@ playerStyle.textContent = `
   height: 30px;
   cursor: pointer;
 }
+
 .player-status {
   min-width: 62px;
   letter-spacing: 1px;
 }
-.player-track {
+
+.player-seek {
   flex: 1;
+  min-width: 50px;
   height: 3px;
-  background: currentColor;
-  opacity: .3;
-  overflow: hidden;
+  margin: 0;
+  accent-color: #b7ff00;
+  cursor: pointer;
 }
-.player-progress {
-  width: 0%;
-  height: 100%;
-  background: currentColor;
-  opacity: 1;
-}
+
 .player-time {
-  min-width: 34px;
+  min-width: 78px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.beat-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.beat-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.beat-status {
+  flex-shrink: 0;
+  align-self: center;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #b7ff00;
   text-align: right;
 }
+
+@media (max-width: 600px) {
+  .custom-player {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .player-seek {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .beat-status {
+    font-size: 10px;
+  }
+}
 `;
+
 document.head.appendChild(playerStyle);
 
 renderYears();
