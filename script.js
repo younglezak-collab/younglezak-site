@@ -1,7 +1,7 @@
 
 const BEATS = [
   {
-    year: 2026,
+    year: 2024,
     title: "h0ll0w",
     type: "BEAT",
     audio: "assets/beats/h0ll0w.mp3",
@@ -12,7 +12,7 @@ const BEATS = [
 const PRODUCTIONS = [];
 
 const years = [2026, 2025, 2024];
-let activeYear = 2026;
+let activeYear = 2024;
 
 const yearSelect = document.querySelector("#year-select");
 const beatList = document.querySelector("#beat-list");
@@ -188,4 +188,3 @@ renderBeats();
 renderProductions();
 updateClocks();
 setInterval(updateClocks, 1000);
-
